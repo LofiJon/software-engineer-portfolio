@@ -1,30 +1,34 @@
-import { Component, inject, ChangeDetectionStrategy, signal, effect } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { CheckGridComponent } from './components/check-grid/check-grid.component';
 import { TranslationService } from './components/services/translation.service';
-import { CaseCardComponent } from './components/case-card/case-card.component';
-import { ThreeVizComponent } from './components/three-viz/three-viz.component';
-import { GalaxyBgComponent } from './components/galaxy-bg/galaxy-bg.component';
-import { ScrollRevealDirective } from './app/directives/scroll-reveal.directive';
-import { TrustHtmlPipe } from './app/pipes/trust-html.pipe';
 import { ENV } from './env';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, CaseCardComponent, ThreeVizComponent, GalaxyBgComponent, ScrollRevealDirective, TrustHtmlPipe],
+  imports: [CheckGridComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.component.html'
 })
 export class AppComponent {
-  public lang = inject(TranslationService);
-  public readonly env = ENV;
-  public readonly menuOpen = signal(false);
-  private meta = inject(Meta);
-  private title = inject(Title);
+  protected readonly lang = inject(TranslationService);
+  protected readonly env = ENV;
+  protected readonly menuOpen = signal(false);
+  protected readonly links = computed(() => {
+    const nav = this.lang.t().nav;
+    return [
+      { href: '#projects', label: nav.projects },
+      { href: '#work', label: nav.work },
+      { href: '#about', label: nav.about },
+      { href: '#contact', label: nav.contact }
+    ];
+  });
+  private readonly meta = inject(Meta);
+  private readonly title = inject(Title);
 
   // Static SEO/social tags live in index.html; only the language-dependent ones change here
-  private syncMetaTags = effect(() => {
+  private readonly syncMetaTags = effect(() => {
     const { title, description } = this.lang.t().meta;
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });

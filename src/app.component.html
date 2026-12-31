@@ -1,526 +1,199 @@
-<app-galaxy-bg />
+@let t = lang.t();
+<a href="#main" class="skip-link">{{ t.nav.skip }}</a>
 
-<a href="#main" class="skip-link">{{ lang.t().nav.skip }}</a>
-
-<!-- Navigation -->
-<nav class="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/70 bg-[#020617]/90 backdrop-blur-xl">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"></div>
-
-    <a href="#" class="flex items-center gap-3 group" aria-label="Jonathan Malagueta">
-      <div class="chamfer-frame chamfer-sm flex items-center justify-center w-9 h-9 [--frame-border:#0f586d] [--frame-fill:#051b2d]">
-        <span class="text-cyan-300 font-mono text-xs tracking-widest">JM</span>
-      </div>
-      <div class="hidden sm:flex flex-col leading-none">
-        <span class="font-heading text-sm tracking-[0.4em] uppercase text-white">Jonathan</span>
-        <span class="font-heading text-sm tracking-[0.4em] uppercase text-cyan-300">Malagueta</span>
-      </div>
+<header class="on-vinho sticky top-0 z-40 bg-noite text-white">
+  <nav class="wrap flex h-16 items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-3 font-display text-lg font-bold" aria-label="Jonathan Malagueta">
+      <img src="favicon.svg" alt="" width="36" height="36" class="-ml-1" />
+      <span class="hidden sm:inline">Jonathan Malagueta</span>
     </a>
-
-    <ul class="hidden lg:flex items-center gap-9 text-xs font-mono uppercase tracking-[0.4em]">
-      <li><a href="#about" class="text-slate-400 hover:text-cyan-300 transition-colors">{{ lang.t().nav.about }}</a></li>
-      <li><a href="#services" class="text-slate-400 hover:text-cyan-300 transition-colors">{{ lang.t().nav.services }}</a></li>
-      <li><a href="#projects" class="text-slate-400 hover:text-cyan-300 transition-colors">{{ lang.t().nav.portfolio }}</a></li>
-      <li><a href="#contact" class="text-slate-400 hover:text-cyan-300 transition-colors">{{ lang.t().nav.contact }}</a></li>
-    </ul>
-
-    <div class="flex items-center gap-3">
-      <button type="button" (click)="lang.toggleLanguage()" [attr.aria-label]="lang.t().nav.switchLang"
-        class="flex items-center gap-1.5 h-10 border border-slate-800 px-3 text-[11px] font-mono uppercase tracking-[0.3em] transition-colors hover:border-cyan-400/60">
-        <span [class.text-cyan-300]="!lang.isEnglish()" [class.text-slate-500]="lang.isEnglish()">PT</span>
-        <span class="text-slate-700">/</span>
-        <span [class.text-cyan-300]="lang.isEnglish()" [class.text-slate-500]="!lang.isEnglish()">EN</span>
-      </button>
-      <a href="#contact"
-        class="chamfer-frame chamfer-sm hidden sm:inline-flex items-center gap-2 h-10 px-4 text-[11px] font-mono uppercase tracking-[0.4em] text-cyan-300 hover:text-cyan-200 transition-colors [--frame-border:#158198] [--frame-fill:#020617] hover:[--frame-fill:#051b2d]">
-        <span class="w-1.5 h-1.5 bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
-        {{ lang.t().nav.hire }}
-      </a>
-      <button type="button" (click)="menuOpen.set(!menuOpen())"
-        class="lg:hidden flex items-center justify-center w-10 h-10 border border-slate-800 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 transition-colors"
-        [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu" [attr.aria-label]="lang.t().nav.menu">
-        @if (menuOpen()) {
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="square" stroke-width="1.5" d="M6 6l12 12M18 6L6 18" /></svg>
-        } @else {
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="square" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" /></svg>
+    <div class="flex items-center gap-2">
+      <ul class="hidden items-center md:flex">
+        @for (link of links(); track link.href) {
+        <li><a [href]="link.href" class="block px-4 py-3 hover:text-ceu">{{ link.label }}</a></li>
         }
+      </ul>
+      <button type="button" (click)="lang.toggleLanguage()" [attr.aria-label]="t.nav.switchLang"
+        class="h-11 rounded-control px-3 hover:bg-profundo">
+        <span [class]="lang.isEnglish() ? 'text-white' : 'font-semibold text-ceu'">PT</span>
+        <span aria-hidden="true"> / </span>
+        <span [class]="lang.isEnglish() ? 'font-semibold text-ceu' : 'text-white'">EN</span>
+      </button>
+      <button type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu"
+        [attr.aria-label]="t.nav.menu" class="grid h-11 w-11 place-items-center rounded-control hover:bg-profundo md:hidden">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          @if (menuOpen()) { <path d="M5 5l14 14M19 5L5 19" /> } @else { <path d="M3 7h18M3 17h18" /> }
+        </svg>
       </button>
     </div>
-  </div>
-
+  </nav>
   @if (menuOpen()) {
-  <ul id="mobile-menu" class="lg:hidden border-t border-slate-800/70 bg-[#020617]/95 px-4 sm:px-6 py-2 text-xs font-mono uppercase tracking-[0.4em]">
-    <li><a href="#about" (click)="menuOpen.set(false)" class="block py-3 text-slate-300 hover:text-cyan-300 transition-colors">{{ lang.t().nav.about }}</a></li>
-    <li><a href="#services" (click)="menuOpen.set(false)" class="block py-3 text-slate-300 hover:text-cyan-300 transition-colors">{{ lang.t().nav.services }}</a></li>
-    <li><a href="#projects" (click)="menuOpen.set(false)" class="block py-3 text-slate-300 hover:text-cyan-300 transition-colors">{{ lang.t().nav.portfolio }}</a></li>
-    <li><a href="#contact" (click)="menuOpen.set(false)" class="block py-3 text-cyan-300 hover:text-cyan-200 transition-colors">{{ lang.t().nav.contact }}</a></li>
+  <ul id="mobile-menu" class="wrap pb-4 md:hidden">
+    @for (link of links(); track link.href) {
+    <li><a [href]="link.href" (click)="menuOpen.set(false)" class="block py-3 text-lg">{{ link.label }}</a></li>
+    }
   </ul>
   }
-</nav>
+</header>
 
 <main id="main" tabindex="-1" class="outline-none">
-  <!-- HERO -->
-  <section class="relative min-h-screen flex items-center bg-[#020617]/40 overflow-hidden pt-20 border-b border-slate-800/80">
-    
-    <!-- Industrial background -->
-    <div class="absolute inset-0 z-0 pointer-events-none">
-      <div class="absolute inset-0 opacity-[0.12]" style="background-image: radial-gradient(rgba(34,211,238,0.18) 1px, transparent 1px); background-size: 36px 36px;"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(14,165,233,0.12),transparent_55%)]"></div>
-      <div class="absolute -top-48 -left-40 w-[28rem] h-[28rem] bg-cyan-500/10 rounded-full blur-[160px]"></div>
-      <div class="absolute -bottom-56 -right-32 w-[32rem] h-[32rem] bg-sky-400/10 rounded-full blur-[180px]"></div>
-    </div>
-
-    <!-- Tech Accent Lines -->
-    <div class="absolute top-0 left-6 lg:left-14 w-px h-full bg-gradient-to-b from-cyan-400/40 via-slate-800/40 to-transparent z-0 hidden md:block"></div>
-    <div class="absolute top-0 right-6 lg:right-14 w-px h-full bg-gradient-to-b from-cyan-400/30 via-slate-800/40 to-transparent z-0 hidden md:block"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full py-10 sm:py-16 lg:py-20">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-
-        <!-- Left Text (Spans 7 cols) -->
-        <div class="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
-          
-          <!-- Tech Status Badge -->
-          <div class="inline-flex items-center gap-3 sm:gap-4 mb-8">
-             <div class="relative flex items-center justify-center">
-               <div class="w-2.5 h-2.5 bg-cyan-400 shadow-[0_0_14px_#22d3ee]"></div>
-               <div class="absolute w-4 h-4 border border-cyan-400/40 motion-safe:animate-pulse"></div>
-             </div>
-             <span class="text-cyan-300 font-mono text-xs md:text-sm tracking-[0.3em] uppercase">
-               [ <span class="hidden sm:inline">STATUS: </span>{{ lang.t().hero.badge | uppercase }} ]
-             </span>
-             <div class="h-px w-20 bg-gradient-to-r from-cyan-400/60 to-transparent hidden sm:block"></div>
-          </div>
-
-          <!-- Brutalist Name -->
-          <div class="mb-6">
-            <p class="text-slate-500 font-mono text-xs uppercase tracking-[0.4em] mb-4">{{ lang.t().hero.greeting }}</p>
-            <h1 class="text-[2.5rem] sm:text-6xl lg:text-7xl xl:text-[7rem] font-heading font-semibold text-white leading-[0.9] tracking-tight">
-              Jonathan<br/>
-              <span class="text-cyan-300">Malagueta</span>
-            </h1>
-          </div>
-
-          <!-- Headline -->
-          <p class="text-lg sm:text-xl lg:text-2xl text-slate-200 font-medium tracking-tight mb-6 max-w-3xl">
-            {{ lang.t().hero.headline }}
-          </p>
-
-          <!-- Structured Subtitle -->
-          <div class="relative pl-6 border-l border-cyan-400/70 mb-10 max-w-2xl">
-            <div class="absolute -left-[5px] top-0 w-2 h-2 bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
-            <div class="absolute -left-[5px] bottom-0 w-2 h-2 bg-cyan-400/60"></div>
-            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
-              {{ lang.t().hero.subtitle }}
-            </p>
-          </div>
-
-          <!-- Sharp CTA Buttons -->
-          <div class="flex flex-wrap gap-4 font-mono text-xs sm:text-sm">
-            <a href="#contact" class="group relative px-7 sm:px-9 py-3.5 bg-cyan-400 text-slate-950 font-bold uppercase tracking-[0.4em] overflow-hidden clip-chamfer-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_40px_-12px_rgba(34,211,238,0.9)]">
-              <span class="relative z-10">{{ lang.t().hero.ctaHire }}</span>
-              <div class="absolute inset-0 h-full w-0 bg-white transition-all duration-300 ease-out group-hover:w-full z-0"></div>
-            </a>
-            <a href="#projects" class="chamfer-frame chamfer-sm group px-7 sm:px-9 py-3.5 text-slate-200 font-bold uppercase tracking-[0.4em] hover:text-cyan-300 transition-all duration-300 hover:-translate-y-1 [--frame-border:#334155] [--frame-fill:#020617] hover:[--frame-border:#67e8f9]">
-              <span class="relative z-10 flex items-center gap-3">
-                {{ lang.t().hero.ctaWork }}
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-              </span>
-            </a>
-          </div>
-
+  <section class="hero on-vinho bg-noite text-white">
+    <div class="wrap grid items-center gap-12 pb-16 pt-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20 lg:pb-24 lg:pt-16">
+      <div>
+        <p class="text-lg text-rosa">{{ t.hero.intro }}</p>
+        <h1 class="mt-4 text-[2.75rem] leading-[1.02] lg:text-6xl xl:text-7xl xl:leading-none">{{ t.hero.title }}</h1>
+        <p class="mt-6 max-w-xl text-lg">{{ t.hero.text }}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="btn bg-ceu text-profundo hover:bg-white">{{ t.hero.ctaWork }}</a>
+          <a href="#contact" class="btn border border-white/70 bg-noite hover:bg-vinho">{{ t.hero.ctaContact }}</a>
         </div>
-
-        <!-- Right Image (Spans 5 cols) -->
-        <div class="lg:col-span-5 relative order-1 lg:order-2 flex justify-center lg:justify-end mb-4 lg:mb-0">
-          
-          <!-- Tech Frame -->
-          <div class="relative p-2.5 border border-slate-800 bg-[#050510]/90 backdrop-blur-sm shadow-[0_80px_120px_-80px_rgba(34,211,238,0.25)] w-48 h-60 sm:w-72 sm:h-[22rem] lg:w-[22rem] lg:h-[28rem]">
-            
-            <!-- Frame corners -->
-            <div class="absolute -top-1 -left-1 w-4 h-4 border-t border-l border-cyan-400"></div>
-            <div class="absolute -top-1 -right-1 w-4 h-4 border-t border-r border-cyan-400"></div>
-            <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b border-l border-cyan-400"></div>
-            <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b border-r border-cyan-400"></div>
-
-            <!-- Data Overlay -->
-            <div aria-hidden="true" class="absolute top-72 -left-9 lg:-left-12 bg-[#050510] border border-cyan-400/40 px-3 py-1 text-cyan-300 font-mono text-[10px] tracking-[0.4em] uppercase z-20 -rotate-90 origin-top-left hidden sm:flex items-center gap-2">
-              <span class="w-1.5 h-1.5 bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
-              SYS_ID: JM-07G // ENG
-            </div>
-
-            <!-- The Image -->
-            <div class="relative w-full h-full overflow-hidden bg-slate-950 group clip-chamfer">
-              <div class="absolute inset-0 bg-cyan-400/5 mix-blend-soft-light z-10 group-hover:bg-transparent transition-colors duration-700 pointer-events-none"></div>
-              <div class="absolute inset-0 opacity-[0.08] pointer-events-none grid-bg"></div>
-              
-              <!-- Crosshair Center Overlay -->
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 opacity-30 z-20 pointer-events-none flex items-center justify-center">
-                 <div class="absolute w-full h-px bg-cyan-300"></div>
-                 <div class="absolute h-full w-px bg-cyan-300"></div>
-                 <div class="w-6 h-6 border border-cyan-300/70"></div>
-              </div>
-
-              @if (env.photoUrl) {
-              <img [src]="env.photoUrl" alt="Jonathan Malagueta" width="352" height="448" fetchpriority="high" decoding="async" class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-700 scale-105 group-hover:scale-110" />
-              } @else {
-              <div class="w-full h-full flex items-center justify-center font-heading text-6xl text-cyan-300/80" role="img" aria-label="Jonathan Malagueta">JM</div>
-              }
-            </div>
-
-            <!-- Floating Data points -->
-            <div aria-hidden="true" class="absolute -bottom-8 -right-4 lg:-right-8 text-right font-mono text-[10px] text-slate-400 tracking-[0.35em] uppercase bg-[#050510] p-2 border border-slate-800 z-30">
-              <div class="flex items-center justify-end gap-2"><span class="w-4 h-px bg-cyan-400/40"></span> LAT: -23.5505</div>
-              <div class="flex items-center justify-end gap-2"><span class="w-4 h-px bg-cyan-400/40"></span> LNG: -46.6333</div>
-            </div>
-
-          </div>
-
-        </div>
-
       </div>
-    </div>
-
-    <!-- Scroll Indicator -->
-    <div aria-hidden="true" class="absolute bottom-0 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-3 text-slate-500 pointer-events-none pb-4">
-      <span class="text-[10px] font-mono tracking-[0.3em] uppercase">Scroll</span>
-      <div class="w-px h-12 bg-gradient-to-b from-slate-600 to-transparent"></div>
+      <div class="relative mb-6 w-full max-w-sm md:ml-auto">
+        <img src="jonathan-perfil.jpg" [alt]="t.hero.photoAlt" width="824" height="994" fetchpriority="high" class="w-full rounded-card" />
+        <span aria-hidden="true" class="absolute -bottom-6 left-6 flex gap-1">
+          <i class="h-12 w-12 rounded-check bg-vinho"></i><i class="h-12 w-12 rounded-check bg-vinho"></i><i class="h-12 w-12 rounded-check bg-ceu"></i>
+        </span>
+      </div>
     </div>
   </section>
 
-  <!-- STATS BAND -->
-  <section class="relative bg-[#050510]/80 border-y border-slate-800/80 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"></div>
-      <div class="absolute inset-0 opacity-[0.05] grid-bg"></div>
-    </div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-slate-800/80">
-        @for (stat of lang.t().stats; track stat.label; let idx = $index) {
-        <div class="text-center group cursor-default px-4" appScrollReveal [revealDelay]="idx * 60">
-          <div class="flex items-center justify-center gap-3 mb-2">
-            <span class="hidden lg:block h-px w-6 bg-cyan-400/40"></span>
-            <div class="text-4xl lg:text-5xl font-heading font-semibold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
-              {{ stat.value }}
-            </div>
-            <span class="hidden lg:block h-px w-6 bg-cyan-400/40"></span>
-          </div>
-          <div class="text-slate-400 text-[11px] uppercase tracking-[0.3em] font-mono">{{ stat.label }}</div>
-        </div>
+  <section id="projects" class="wrap py-20 lg:py-28">
+    <h2 class="section-title">{{ t.projects.title }}</h2>
+
+    <article class="mt-12">
+      <div class="grid gap-x-16 gap-y-4 lg:grid-cols-2">
+        <h3 class="text-3xl leading-tight sm:text-4xl">{{ t.projects.zelador.name }}</h3>
+        <p class="text-lg">{{ t.projects.zelador.summary }}</p>
+      </div>
+      <ol class="mt-8 grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
+        @for (step of t.projects.zelador.steps; track step.title; let last = $last) {
+        <li class="flex flex-col justify-between gap-4 sm:min-h-44 sm:gap-6 rounded-control p-6" [class]="last ? 'bg-ceu text-profundo' : 'bg-vinho text-white'">
+          <h4 class="font-display text-2xl font-bold leading-tight">{{ step.title }}</h4>
+          <p>{{ step.text }}</p>
+        </li>
+        }
+      </ol>
+      <div class="mt-8 grid gap-x-16 gap-y-6 lg:grid-cols-2">
+        <a [href]="t.projects.zelador.url" target="_blank" rel="noopener noreferrer" class="btn order-last self-start justify-self-start bg-action text-on-action hover:opacity-90 lg:order-first">{{ t.projects.zelador.link }}<span class="sr-only"> {{ t.nav.newTab }}</span></a>
+        <ul class="space-y-3 text-muted">
+          @for (d of t.projects.zelador.details; track d) { <li>{{ d }}</li> }
+        </ul>
+      </div>
+    </article>
+
+    <article class="mt-20 grid items-center gap-x-16 gap-y-8 border-t border-line pt-16 lg:grid-cols-2">
+      <div>
+        <h3 class="text-3xl leading-tight sm:text-4xl">{{ t.projects.gauntlet.name }}</h3>
+        <p class="mt-4 text-lg">{{ t.projects.gauntlet.summary }}</p>
+        <ul class="mt-6 space-y-3 text-muted">
+          @for (d of t.projects.gauntlet.details; track d) { <li>{{ d }}</li> }
+        </ul>
+        <a [href]="t.projects.gauntlet.url" target="_blank" rel="noopener noreferrer" class="btn mt-8 bg-action text-on-action hover:opacity-90">{{ t.projects.gauntlet.link }}<span class="sr-only"> {{ t.nav.newTab }}</span></a>
+      </div>
+      <div class="on-vinho rounded-card bg-vinho p-4 text-white sm:p-6"><app-check-grid [labels]="t.grid" /></div>
+    </article>
+  </section>
+
+  <section id="work" class="bg-surface">
+    <div class="wrap py-20 lg:py-28">
+      <h2 class="section-title">{{ t.cases.title }}</h2>
+      <div class="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+        @for (c of t.cases.items; track c.company) {
+        <article>
+          <h3 class="text-2xl leading-tight sm:text-3xl">{{ c.title }}</h3>
+          <p class="mt-2 font-semibold text-action">{{ c.company }}</p>
+          <p class="mt-4">{{ c.description }}</p>
+          <p class="mt-4 text-muted">{{ c.tech }}</p>
+        </article>
         }
       </div>
     </div>
   </section>
 
-  <!-- 3D SHOWCASE -->
-  <section class="relative py-16 bg-slate-950/55 border-b border-slate-800/70 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"></div>
-      <div class="absolute inset-0 opacity-[0.04] grid-bg"></div>
+  <section class="on-vinho bg-vinho text-white">
+    <div class="wrap grid gap-10 py-16 lg:grid-cols-3 lg:gap-16 lg:py-20">
+      <h2 class="text-3xl leading-tight">{{ t.awards.title }}</h2>
+      @for (a of t.awards.items; track a.value; let first = $first) {
+      <div>
+        <p class="font-display text-5xl font-bold leading-none" [class.text-sol]="first">{{ a.value }}</p>
+        <p class="mt-4 text-lg">{{ a.title }}</p>
+      </div>
+      }
     </div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="chamfer-frame overflow-hidden [--frame-fill:#050510]">
-        <div class="flex flex-col lg:flex-row items-center gap-0">
-          <!-- 3D canvas -->
-          <div class="w-full lg:w-80 xl:w-96 h-64 lg:h-80 shrink-0 bg-[#020617] relative border-b lg:border-b-0 lg:border-r border-slate-800/80">
-            <div class="absolute inset-0 opacity-[0.06] pointer-events-none grid-bg"></div>
-            @defer (on idle) {
-            <app-three-viz />
-            } @placeholder {
-            <div class="relative w-full h-full flex items-center justify-center">
-              <span class="text-slate-500 font-mono text-xs tracking-[0.4em] uppercase motion-safe:animate-pulse">Initializing WebGL</span>
+  </section>
+
+  <section id="about" class="wrap py-20 lg:py-28">
+    <div class="grid items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+      <img src="jonathan-sobre.jpg" [alt]="t.about.photoAlt" width="800" height="900" loading="lazy" class="w-full max-w-sm rounded-card" />
+      <div>
+        <h2 class="section-title">{{ t.about.title }}</h2>
+        @for (p of t.about.text; track p) { <p class="mt-6 max-w-2xl text-lg">{{ p }}</p> }
+      </div>
+    </div>
+
+    <div class="mt-20 grid gap-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div>
+        <h2 class="text-3xl">{{ t.experience.title }}</h2>
+        @for (e of t.experience.items; track e.company) {
+        <article class="mt-6 border-t border-line pt-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6">
+            <h3 class="text-xl">{{ e.role }}</h3>
+            <p class="text-muted">{{ e.period }}</p>
+          </div>
+          <p class="font-semibold text-action">{{ e.company }}</p>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-action">
+            @for (i of e.items; track i) { <li>{{ i }}</li> }
+          </ul>
+        </article>
+        }
+      </div>
+      <div class="space-y-16">
+        <div>
+          <h2 class="text-3xl">{{ t.education.title }}</h2>
+          @for (e of t.education.items; track e.degree) {
+          <article class="mt-6 border-t border-line pt-6">
+            <h3 class="text-xl leading-snug">{{ e.degree }}</h3>
+            <p><span class="font-semibold text-action">{{ e.institution }}</span>, <span class="text-muted">{{ e.period }}</span></p>
+            @if (e.topics) { <p class="mt-1 text-muted">{{ e.topics }}</p> }
+          </article>
+          }
+        </div>
+        <div>
+          <h2 class="text-3xl">{{ t.stack.title }}</h2>
+          <dl>
+            @for (s of t.stack.items; track s.title) {
+            <div class="mt-6 border-t border-line pt-6">
+              <dt class="font-display text-xl font-bold">{{ s.title }}</dt>
+              <dd class="mt-1 text-muted">{{ s.tags }}</dd>
             </div>
             }
-          </div>
-
-          <!-- Description -->
-          <div class="p-8 lg:p-12" appScrollReveal [revealDelay]="120">
-            <div class="flex items-center gap-3 mb-4">
-              <span class="w-1.5 h-1.5 bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
-              <p class="text-cyan-300 font-mono text-xs tracking-[0.3em] uppercase">{{ lang.t().showcase.eyebrow }}</p>
-            </div>
-            <h3 class="text-2xl lg:text-3xl font-heading font-semibold text-white mb-4 tracking-tight">{{ lang.t().showcase.title }}</h3>
-            <p class="text-slate-400 leading-relaxed mb-6 max-w-2xl">{{ lang.t().showcase.description }}</p>
-            <div class="flex flex-wrap gap-2">
-              @for (tag of ['Three.js', 'WebGL', 'Angular Signals', 'NgZone', '60fps']; track tag) {
-              <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400 border border-slate-800 px-2.5 py-1">{{ tag }}</span>
-              }
-            </div>
-          </div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT / CV SECTION -->
-  <section id="about" class="relative py-28 bg-slate-950/55 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"></div>
-      <div class="absolute -top-40 right-0 w-[520px] h-[520px] bg-cyan-500/5 rounded-full blur-[140px]"></div>
-      <div class="absolute inset-0 opacity-[0.04] grid-bg"></div>
-    </div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Header -->
-      <div class="mb-10" appScrollReveal>
-        <div class="inline-flex items-center gap-3 mb-4">
-          <span class="w-1.5 h-1.5 bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
-          <p class="text-cyan-300 font-mono text-xs tracking-[0.3em] uppercase">{{ lang.t().bio.eyebrow }}</p>
-        </div>
-        <h2 class="text-3xl lg:text-5xl font-heading font-semibold text-white tracking-tight">{{ lang.t().bio.title }}</h2>
+  <section id="contact" class="on-ceu bg-ceu text-profundo">
+    <div class="wrap grid items-end gap-8 py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:py-28">
+      <div>
+        <h2 class="text-4xl leading-none sm:text-6xl">{{ t.contact.title }}</h2>
+        <p class="mt-6 text-lg">{{ t.contact.text }}</p>
       </div>
-
-      <!-- Summary -->
-      <div class="relative pl-6 border-l border-cyan-400/70 mb-16 max-w-4xl" appScrollReveal [revealDelay]="80">
-        <div class="absolute -left-[5px] top-0 w-2 h-2 bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
-        <div class="absolute -left-[5px] bottom-0 w-2 h-2 bg-cyan-400/60"></div>
-        <p class="text-slate-400 text-lg leading-relaxed">
-          {{ lang.t().bio.summary }}
-        </p>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a [href]="env.whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn bg-vinho text-white hover:bg-profundo">{{ t.contact.cta }}<span class="sr-only"> {{ t.nav.newTab }}</span></a>
+        <a [href]="env.linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn border border-profundo hover:bg-white">LinkedIn<span class="sr-only"> {{ t.nav.newTab }}</span></a>
       </div>
-
-      <div class="grid lg:grid-cols-2 gap-16">
-
-        <!-- Left: Experience timeline -->
-        <div>
-          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-8 flex items-center gap-3">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            {{ lang.t().bio.experienceTitle }}
-          </h3>
-
-          <div class="relative space-y-10">
-            <!-- Timeline line -->
-            <div class="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-cyan-500 via-cyan-500/40 to-transparent"></div>
-
-            @for (exp of lang.t().bio.experience; track exp.company; let idx = $index) {
-            <div class="relative pl-8" appScrollReveal [revealDelay]="idx * 100">
-              <!-- Dot -->
-              <div class="absolute left-[1px] top-1.5 w-3 h-3 rotate-45 border-2 border-cyan-500 bg-slate-950 ring-4 ring-slate-950"></div>
-
-              <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
-                <h4 class="font-bold text-white text-base">{{ exp.role }}</h4>
-                <span class="text-xs text-cyan-400 font-mono font-semibold whitespace-nowrap bg-cyan-500/10 px-2 py-0.5">{{ exp.period }}</span>
-              </div>
-              <p class="text-cyan-300 text-sm font-semibold mb-3">{{ exp.company }}</p>
-              <ul class="space-y-2">
-                @for (item of exp.items; track item) {
-                <li class="flex gap-2.5 text-slate-400 text-sm leading-relaxed">
-                  <span class="text-cyan-500 mt-0.5 shrink-0" aria-hidden="true">▸</span>
-                  <span>{{ item }}</span>
-                </li>
-                }
-              </ul>
-            </div>
-            }
-          </div>
-        </div>
-
-        <!-- Right: Education + Skill bars -->
-        <div class="space-y-12">
-
-          <!-- Education -->
-          <div>
-            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-8 flex items-center gap-3">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              {{ lang.t().bio.educationTitle }}
-            </h3>
-
-            <div class="space-y-4">
-              @for (edu of lang.t().bio.education; track edu.institution; let idx = $index) {
-              <div appScrollReveal [revealDelay]="idx * 90" class="chamfer-frame p-5 group [--frame-fill:#0f172a] hover:[--frame-border:#0e4a5c]">
-                <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
-                  <h4 class="font-bold text-white text-sm group-hover:text-cyan-300 transition-colors">{{ edu.degree }}</h4>
-                  <span class="text-xs text-slate-400 font-mono whitespace-nowrap">{{ edu.period }}</span>
-                </div>
-                <p class="text-cyan-400 text-xs font-semibold mb-2">{{ edu.institution }}</p>
-                @if (edu.topics) {
-                <p class="text-slate-400 text-xs leading-relaxed">{{ edu.topics }}</p>
-                }
-              </div>
-              }
-            </div>
-          </div>
-
-          <!-- Skill bars -->
-          <div>
-            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-8 flex items-center gap-3">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              {{ lang.t().skills.title }}
-            </h3>
-
-            <div class="space-y-5">
-              @for (skill of lang.t().skills.items; track skill.name; let idx = $index) {
-              <div class="space-y-2" appScrollReveal [revealDelay]="idx * 70">
-                <div class="flex justify-between items-center text-sm">
-                  <span class="text-slate-300 font-medium">{{ skill.name }}</span>
-                  <span class="text-cyan-400 font-mono font-bold tabular-nums">{{ skill.percent }}%</span>
-                </div>
-                <div class="h-1.5 bg-slate-800 overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-cyan-500 to-sky-400"
-                    [style.width]="skill.percent + '%'">
-                  </div>
-                </div>
-              </div>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES / TECH STACK -->
-  <section id="services" class="relative py-24 bg-[#050510]/70 border-y border-slate-800/80 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"></div>
-      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[760px] h-[760px] bg-cyan-500/5 rounded-full blur-[150px]"></div>
-      <div class="absolute inset-0 opacity-[0.05] grid-bg"></div>
-    </div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" appScrollReveal>
-        <div>
-          <div class="inline-flex items-center gap-3 mb-4">
-            <span class="w-1.5 h-1.5 bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
-            <p class="text-cyan-300 font-mono text-xs tracking-[0.3em] uppercase">{{ lang.t().stacks.eyebrow }}</p>
-          </div>
-          <h2 class="text-3xl lg:text-5xl font-heading font-semibold text-white tracking-tight">{{ lang.t().stacks.title }}</h2>
-          <p class="text-slate-400 mt-4 max-w-2xl">{{ lang.t().stacks.description }}</p>
-        </div>
-        <div aria-hidden="true" class="hidden lg:flex items-center gap-3 text-xs font-mono uppercase tracking-[0.4em] text-slate-500">
-          <span>POLYGLOT</span>
-          <span class="w-10 h-px bg-slate-700"></span>
-          <span>PURPOSEFUL</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        @for (stack of lang.t().stacks.items; track stack.title; let idx = $index) {
-        <div appScrollReveal [revealDelay]="idx * 70"
-          class="chamfer-frame group h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:[--frame-border:#158198]">
-          <div class="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.2),transparent_60%)]"></div>
-          <div class="absolute inset-0 opacity-[0.06] pointer-events-none grid-bg"></div>
-          <div class="absolute top-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
-
-          <div class="relative z-10 p-6 flex flex-col h-full">
-            <div class="flex items-center gap-3 mb-6">
-              <div class="chamfer-frame chamfer-sm flex items-center justify-center w-11 h-11 [--frame-border:#0f586d] [--frame-fill:#112335]">
-                <div class="text-cyan-300" aria-hidden="true" [innerHTML]="stack.icon | trustHtml"></div>
-              </div>
-              <div>
-                <p class="text-[10px] font-mono uppercase tracking-[0.4em] text-slate-400">STACK</p>
-                <h3 class="font-heading text-lg text-white tracking-tight">{{ stack.title }}</h3>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2 mt-auto">
-              @for (tag of stack.tags; track tag) {
-              <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400 border border-slate-800 px-2.5 py-1 group-hover:border-cyan-400/40 group-hover:text-cyan-300 transition-colors">
-                {{ tag }}
-              </span>
-              }
-            </div>
-          </div>
-
-        </div>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- DOMAINS OF ACTUATION -->
-  <section id="projects" class="relative py-28 bg-slate-950/55 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"></div>
-      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[880px] h-[880px] bg-cyan-500/5 rounded-full blur-[160px]"></div>
-      <div class="absolute inset-0 opacity-[0.05] grid-bg"></div>
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8" appScrollReveal>
-        <div>
-          <div class="inline-flex items-center gap-3 mb-4">
-            <span class="w-2 h-2 bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></span>
-            <p class="text-cyan-400 font-mono text-xs tracking-[0.3em] uppercase">{{ lang.t().cases.eyebrow }}</p>
-          </div>
-          <h2 class="text-3xl lg:text-5xl font-heading font-semibold text-white tracking-tight">{{ lang.t().cases.title }}</h2>
-          <p class="mt-4 max-w-2xl text-slate-400 leading-relaxed">
-            {{ lang.t().cases.description }}
-          </p>
-        </div>
-        <div aria-hidden="true" class="hidden lg:flex items-center gap-3 text-xs font-mono uppercase tracking-[0.4em] text-slate-500">
-          <span>SYSTEMS</span>
-          <span class="w-10 h-px bg-slate-700"></span>
-          <span>DISTRIBUTED</span>
-          <span class="w-10 h-px bg-slate-700"></span>
-          <span>INTELLIGENT</span>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @for (caseItem of lang.t().cases.items; track caseItem.id; let idx = $index) {
-        <div class="h-full" appScrollReveal [revealDelay]="idx * 90">
-          <app-case-card class="block h-full" [item]="caseItem" [domainIndex]="(idx + 1).toString().padStart(2, '0')" />
-        </div>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT / HIRE ME CTA -->
-  <section id="contact" class="relative py-28 bg-slate-950/55 border-t border-slate-800/80 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
-      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[880px] h-[880px] bg-cyan-500/6 rounded-full blur-[170px]"></div>
-      <div class="absolute inset-0 opacity-[0.05] grid-bg"></div>
-    </div>
-
-    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" appScrollReveal>
-      <div class="chamfer-frame chamfer-sm inline-flex items-center gap-3 px-4 py-1.5 mb-10 [--frame-border:#13708a] [--frame-fill:#020617]">
-        <span class="relative flex items-center justify-center">
-          <span class="w-1.5 h-1.5 bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></span>
-          <span class="absolute w-4 h-4 border border-cyan-400/40 motion-safe:animate-pulse"></span>
-        </span>
-        <span class="text-cyan-300 font-mono text-xs tracking-[0.3em] uppercase">{{ lang.t().contact.badge }}</span>
-      </div>
-      <h2 class="text-4xl lg:text-6xl xl:text-7xl font-heading font-semibold text-white mb-6 leading-[0.95] tracking-tight">
-        {{ lang.t().contact.title }}
-      </h2>
-      <p class="text-slate-400 text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
-        {{ lang.t().contact.subtitle }}
-      </p>
-      <a [href]="env.whatsappUrl" target="_blank" rel="noopener noreferrer"
-        class="group relative inline-flex items-center gap-3 bg-cyan-400 text-slate-950 font-bold px-10 py-4 font-mono text-sm uppercase tracking-[0.4em] overflow-hidden clip-chamfer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_50px_-14px_rgba(34,211,238,0.95)]">
-        <span class="relative z-10 flex items-center gap-3">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-          </svg>
-          {{ lang.t().contact.cta }}
-          <span class="sr-only">{{ lang.t().nav.newTab }}</span>
-        </span>
-        <div class="absolute inset-0 h-full w-0 bg-white transition-all duration-300 ease-out group-hover:w-full z-0"></div>
-      </a>
     </div>
   </section>
 </main>
 
-<footer class="relative border-t border-slate-800/80 bg-[#050510]/85 py-10 overflow-hidden">
-  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent"></div>
-  <div class="absolute inset-0 opacity-[0.04] pointer-events-none grid-bg"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4" appScrollReveal>
-    <div class="flex items-center gap-3">
-      <div class="chamfer-frame chamfer-sm flex items-center justify-center w-8 h-8 [--frame-border:#0f586d] [--frame-fill:#050510]">
-        <span class="text-cyan-300 font-mono text-[10px] tracking-widest">JM</span>
-      </div>
-      <p class="text-slate-400 text-sm font-mono">{{ lang.t().footer }}</p>
-    </div>
-    <div class="flex items-center gap-6 text-slate-400 text-sm font-mono uppercase tracking-[0.3em]">
-      <a [href]="env.githubUrl" target="_blank" rel="noopener noreferrer"
-        class="py-2 hover:text-cyan-300 transition-colors">GitHub<span class="sr-only"> {{ lang.t().nav.newTab }}</span></a>
-      <a [href]="env.linkedinUrl" target="_blank" rel="noopener noreferrer"
-        class="py-2 hover:text-cyan-300 transition-colors">LinkedIn<span class="sr-only"> {{ lang.t().nav.newTab }}</span></a>
-      <a [href]="env.whatsappUrl" target="_blank" rel="noopener noreferrer"
-        class="py-2 hover:text-cyan-300 transition-colors">WhatsApp<span class="sr-only"> {{ lang.t().nav.newTab }}</span></a>
-    </div>
+<footer class="on-vinho bg-profundo text-white">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8">
+    <p>{{ t.footer }}</p>
+    <ul class="flex flex-wrap gap-x-6">
+      @for (l of [{ n: 'GitHub', u: env.githubUrl }, { n: 'LinkedIn', u: env.linkedinUrl }, { n: 'WhatsApp', u: env.whatsappUrl }]; track l.n) {
+      <li><a [href]="l.u" target="_blank" rel="noopener noreferrer" class="block py-3 text-ceu hover:underline">{{ l.n }}<span class="sr-only"> {{ t.nav.newTab }}</span></a></li>
+      }
+    </ul>
   </div>
 </footer>

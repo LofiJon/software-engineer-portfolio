@@ -1,239 +1,116 @@
+@use '@fontsource-variable/familjen-grotesk/index.css' as familjen;
+@use '@fontsource/ibm-plex-sans/latin-400.css' as plex400;
+@use '@fontsource/ibm-plex-sans/latin-600.css' as plex600;
+@use '@fontsource/ibm-plex-mono/latin-400.css' as mono400;
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ==========================================================================
-   REFINED INDUSTRIAL DESIGN SYSTEM
-   Dark Voids · Cyan Signal · Chamfered Panels
-   ========================================================================== */
-
 :root {
-  --color-bg: #020617;
-  --color-surface: #050510;
-  --color-panel: #0f1020;
-  --color-border: #1e293b;
-  --color-muted: #64748b;
-  --color-signal: #22d3ee;
-  --color-signal-soft: #67e8f9;
-  --color-orchid: #a78bfa;
-
-  --font-heading: 'Orbitron', 'Share Tech Mono', monospace;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f3eef0;
+  --ink: #1f1216;
+  --muted: #6b5a60;
+  --line: #d9cdd1;
+  --action: #7a0c2e;
+  --on-action: #ffffff;
 }
 
-html, body {
-  background-color: var(--color-bg);
-  color: #e2e8f0;
-  font-family: var(--font-mono);
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2a0a14;
+    --surface: #3d1420;
+    --ink: #f8f1f3;
+    --muted: #cdb9bf;
+    --line: #5e2c3b;
+    --action: #9dd8f1;
+    --on-action: #2a0a14;
+  }
 }
 
-html {
-  /* Keep anchor targets and focused elements clear of the fixed nav */
-  scroll-padding-top: 5rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@layer base {
   html {
-    scroll-behavior: smooth;
+    // Keeps anchor targets clear of the sticky nav
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-bg font-sans text-base leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--action));
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-/* --------------------------------------------------------------------------
-   Focus & Skip Link
-   -------------------------------------------------------------------------- */
-:focus-visible {
-  outline: 2px solid var(--color-signal);
-  outline-offset: 3px;
-}
-
-/* clip-path cuts off outlines, so chamfered controls get an inset ring instead */
-.clip-chamfer:focus-visible,
-.clip-chamfer-sm:focus-visible,
-.clip-chamfer-lg:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-signal-soft);
-}
-
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 100;
-  padding: 0.75rem 1.25rem;
-  background: var(--color-signal);
-  color: #020617;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-/* --------------------------------------------------------------------------
-   Chamfered Corners
-   Radius is strictly 0px per design system.
-   -------------------------------------------------------------------------- */
-.clip-chamfer {
-  clip-path: polygon(
-    0 10px,
-    10px 0,
-    calc(100% - 10px) 0,
-    100% 10px,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    10px 100%,
-    0 calc(100% - 10px)
-  );
-}
-
-.clip-chamfer-lg {
-  clip-path: polygon(
-    0 16px,
-    16px 0,
-    calc(100% - 16px) 0,
-    100% 16px,
-    100% calc(100% - 16px),
-    calc(100% - 16px) 100%,
-    16px 100%,
-    0 calc(100% - 16px)
-  );
-}
-
-.clip-chamfer-sm {
-  clip-path: polygon(
-    0 6px,
-    6px 0,
-    calc(100% - 6px) 0,
-    100% 6px,
-    100% calc(100% - 6px),
-    calc(100% - 6px) 100%,
-    6px 100%,
-    0 calc(100% - 6px)
-  );
-}
-
-/* --------------------------------------------------------------------------
-   Chamfer Frame
-   A bordered chamfered surface. clip-path alone cuts the border off the
-   diagonal corners, so the border is the element's own background and the
-   fill is an inset ::before with the same polygon.
-   Tune with --frame-border / --frame-fill (fill must be opaque).
-   -------------------------------------------------------------------------- */
-.chamfer-frame {
-  --chamfer: 10px;
-  --frame-border: #1e293b;
-  --frame-fill: #0f1020;
-  position: relative;
-  isolation: isolate;
-  background-color: var(--frame-border);
-  transition: background-color 0.3s ease;
-  clip-path: polygon(
-    0 var(--chamfer),
-    var(--chamfer) 0,
-    calc(100% - var(--chamfer)) 0,
-    100% var(--chamfer),
-    100% calc(100% - var(--chamfer)),
-    calc(100% - var(--chamfer)) 100%,
-    var(--chamfer) 100%,
-    0 calc(100% - var(--chamfer))
-  );
-
-  &::before {
-    --inner: calc(var(--chamfer) - 0.59px); // keeps the diagonal edge 1px thick
-    content: '';
-    position: absolute;
-    inset: 1px;
-    z-index: -1;
-    background-color: var(--frame-fill);
-    transition: background-color 0.3s ease;
-    clip-path: polygon(
-      0 var(--inner),
-      var(--inner) 0,
-      calc(100% - var(--inner)) 0,
-      100% var(--inner),
-      100% calc(100% - var(--inner)),
-      calc(100% - var(--inner)) 100%,
-      var(--inner) 100%,
-      0 calc(100% - var(--inner))
-    );
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  &.chamfer-sm {
-    --chamfer: 6px;
+  .section-title {
+    @apply text-4xl leading-none sm:text-5xl;
   }
 
-  &:focus-visible {
-    outline: none;
-    --frame-border: var(--color-signal-soft);
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-control px-6 font-semibold transition-colors;
   }
-}
 
-/* --------------------------------------------------------------------------
-   Background Textures
-   -------------------------------------------------------------------------- */
-.grid-bg {
-  background-size: 30px 30px;
-  background-image:
-    linear-gradient(to right, rgba(51, 65, 85, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(51, 65, 85, 0.35) 1px, transparent 1px);
-}
+  // Sections on a fixed brand colour keep a focus ring that shows on it
+  .on-vinho {
+    --focus: #9dd8f1;
+  }
 
-/* --------------------------------------------------------------------------
-   Scrollbar
-   -------------------------------------------------------------------------- */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
+  .on-ceu {
+    --focus: #7a0c2e;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-  border-left: 1px solid var(--color-border);
-}
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  transition: background 0.2s ease;
-}
+    // Node network, faded where the text sits
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url('/rede.svg') right center / cover no-repeat;
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.12) 35%, #000 75%);
+    }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-signal);
-  box-shadow: 0 0 6px rgba(34, 211, 238, 0.6);
-}
+    @media (max-width: 767px) {
+      &::before {
+        mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 45%, #000 70%);
+      }
+    }
+  }
 
-/* --------------------------------------------------------------------------
-   Scroll Reveal
-   -------------------------------------------------------------------------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
-  transition:
-    opacity 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
-    transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
-    filter 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
-  will-change: opacity, transform, filter;
-}
+  .skip-link {
+    @apply fixed left-3 top-3 z-50 rounded-control bg-ceu px-5 py-3 font-semibold text-profundo;
+    transform: translateY(-200%);
 
-.reveal.in-view {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
+    &:focus {
+      transform: none;
+    }
   }
 }

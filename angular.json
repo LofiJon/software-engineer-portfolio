@@ -21,6 +21,12 @@
             "tsConfig": "tsconfig.json",
             "styles": [
               "src/styles.scss"
+            ],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
             ]
           },
           "configurations": {
