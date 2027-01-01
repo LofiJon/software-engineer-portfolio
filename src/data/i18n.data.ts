@@ -1,5 +1,30 @@
 export type Lang = 'pt' | 'en';
 
+export interface GridLabels {
+  group: string;
+  pass: string;
+  fail: string;
+  input: string;
+  expected: string;
+  actual: string;
+  caption: string;
+}
+
+export interface Project {
+  name: string;
+  summary: string;
+  details: string[];
+  link: string;
+  url: string;
+}
+
+export interface CaseStudy {
+  title: string;
+  company: string;
+  description: string;
+  tech: string;
+}
+
 export interface ExperienceItem {
   role: string;
   company: string;
@@ -15,441 +40,338 @@ export interface EducationItem {
 }
 
 export interface TranslationData {
-  meta: {
-    title: string;
-    description: string;
-  };
+  meta: { title: string; description: string };
   nav: {
+    projects: string;
+    work: string;
     about: string;
-    services: string;
-    portfolio: string;
     contact: string;
-    hire: string;
     skip: string;
     menu: string;
     switchLang: string;
     newTab: string;
   };
-  hero: {
-    badge: string;
-    greeting: string;
-    headline: string;
-    subtitle: string;
-    cta: string;
-    ctaHire: string;
-    ctaWork: string;
-  };
-  stats: { value: string; label: string }[];
-  showcase: {
-    eyebrow: string;
-    title: string;
-    description: string;
-  };
-  bio: {
-    eyebrow: string;
-    title: string;
-    summary: string;
-    experienceTitle: string;
-    educationTitle: string;
-    experience: ExperienceItem[];
-    education: EducationItem[];
-    stats: {
-      exp: string;
-      stack: string;
-      location: string;
-    }
-  };
-  skills: {
-    title: string;
-    items: { name: string; percent: number }[];
-  };
-  stacks: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    items: StackCard[];
-  };
-  cases: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    items: CaseStudy[];
-  };
-  contact: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    cta: string;
-  };
+  hero: { intro: string; title: string; text: string; photoAlt: string; ctaWork: string; ctaContact: string };
+  grid: GridLabels;
+  projects: { title: string; zelador: Project & { steps: { title: string; text: string }[] }; gauntlet: Project };
+  cases: { title: string; items: CaseStudy[] };
+  about: { title: string; text: string[]; photoAlt: string };
+  awards: { title: string; items: { value: string; title: string }[] };
+  experience: { title: string; items: ExperienceItem[] };
+  education: { title: string; items: EducationItem[] };
+  stack: { title: string; items: { title: string; tags: string }[] };
+  contact: { title: string; text: string; cta: string };
   footer: string;
 }
 
-export interface StackCard {
-  title: string;
-  icon: string;
-  tags: string[];
-  color: string;
-}
-
-export interface CaseStudy {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  tech: string[];
-}
+const ZELADOR_URL = 'https://github.com/LofiJon/Zelador-flyio';
+const GAUNTLET_URL = 'https://github.com/LofiJon/gauntlet-project';
 
 export const TRANSLATIONS: Record<Lang, TranslationData> = {
   pt: {
     meta: {
-      title: "Jonathan Malagueta | Senior Fullstack & AI/ML Engineer",
-      description: "Senior Fullstack & AI/ML Engineer com experiência em sistemas distribuídos, IoT híbrido, WMS, P&D, DevOps e Machine Learning aplicado a produtos e plataformas críticas."
+      title: 'Jonathan Malagueta | Agentes de IA em produção',
+      description:
+        'Engenheiro full stack e de IA sênior. Construo agentes de IA, RAG e automação para produção, e avalio se funcionam. Criador do Zelador e do Gauntlet.'
     },
     nav: {
-      about: "Sobre",
-      services: "Serviços",
-      portfolio: "Atuação",
-      contact: "Contato",
-      hire: "Contrate-me!",
-      skip: "Pular para o conteúdo",
-      menu: "Menu de navegação",
-      switchLang: "Mudar idioma para inglês",
-      newTab: "(abre em nova aba)"
+      projects: 'Projetos',
+      work: 'Trabalho',
+      about: 'Sobre',
+      contact: 'Contato',
+      skip: 'Pular para o conteúdo',
+      menu: 'Menu de navegação',
+      switchLang: 'Mudar idioma para inglês',
+      newTab: '(abre em nova aba)'
     },
     hero: {
-      badge: "Disponível para Projetos",
-      greeting: "Olá, eu sou",
-      headline: "Engenheiro Fullstack & Machine Learning | Sistemas Distribuídos, IoT e Plataformas Críticas",
-      subtitle: "Projeto, integro e opero sistemas distribuídos, soluções IoT híbridas (on-premise e AWS), plataformas WMS e aplicações de Machine Learning prontas para produção.",
-      cta: "Ver Domínios de Atuação",
-      ctaHire: "Contrate-me",
-      ctaWork: "Ver Atuação"
+      intro: 'Jonathan Malagueta, engenheiro full stack e de IA sênior',
+      title: 'Agentes de IA em produção, com prova de que funcionam',
+      text: 'Trabalho com agentes, RAG, MCP e avaliação de modelos, com foco em DevOps e segurança. Venho de cinco anos construindo sistemas full stack.',
+      photoAlt: 'Retrato de Jonathan Malagueta, de óculos redondos e camiseta preta',
+      ctaWork: 'Ver projetos',
+      ctaContact: 'Falar comigo'
     },
-    stats: [
-      { value: "15+", label: "Projetos Entregues" },
-      { value: "5+", label: "Anos de Experiência" },
-      { value: "3", label: "Empresas" },
-      { value: "2", label: "Pós-Graduações" }
-    ],
-    showcase: {
-      eyebrow: "Three.js · WebGL Demo",
-      title: "Motor de Visualização 3D",
-      description: "Renderização WebGL em tempo real, otimizado para 60fps. Demonstração das capacidades do Three.js com geometria procedural, iluminação dinâmica e animações fora do Angular Zone."
+    grid: {
+      group: 'Casos de teste do Gauntlet',
+      pass: 'passou',
+      fail: 'falhou',
+      input: 'Entrada',
+      expected: 'Esperado',
+      actual: 'Resposta',
+      caption: 'Resultado real da demo do Gauntlet: 9 de 10 casos. Um falha de propósito. Toque para ver cada um.'
     },
-    bio: {
-      eyebrow: "Perfil",
-      title: "Sobre mim",
-      summary: "Engenheiro Fullstack & Machine Learning com mais de 5 anos de experiência em projetos críticos, plataformas logísticas (WMS), soluções IoT híbridas (on-premise e AWS), P&D e DevOps. Atuando com integração de modelos de IA a sistemas existentes, construindo soluções inteligentes e escaláveis prontas para produção.",
-      experienceTitle: "Experiência Profissional",
-      educationTitle: "Formação Acadêmica",
-      experience: [
-        {
-          role: "Senior Fullstack Developer",
-          company: "Instituto de Pesquisas Eldorado",
-          period: "2024 — atual",
-          items: [
-            "Sistemas distribuídos com AWS IoT, SQS e RabbitMQ para dispositivos Android via AOSP e AMAPI",
-            "Microserviços com NestJS e Angular com foco em escalabilidade",
-            "Pipelines de dados integrando PostgreSQL, MySQL, Oracle e MongoDB",
-            "Mentoria de desenvolvedores júnior em ambiente ágil"
-          ]
-        },
-        {
-          role: "Fullstack Developer Mid Level",
-          company: "Instituto Creathus",
-          period: "2021 — 2024",
-          items: [
-            "Sistemas IoT com RabbitMQ e MQTT para integração com dispositivos embarcados",
-            "Stack diversificada: NestJS, Spring Boot, .NET, Angular, Vue.js",
-            "Modelagem com PostgreSQL, MongoDB e Oracle para sistemas de alta demanda",
-            "Integrações fiscais críticas com SEFAZ — tolerância zero a falhas"
-          ]
-        },
-        {
-          role: "Technology Trainee",
-          company: "MB Consultoria",
-          period: "2020 — 2021",
-          items: [
-            "Manutenção de plataforma de e-commerce",
-            "Suporte técnico a usuários e onboarding de funcionalidades"
-          ]
-        }
-      ],
-      education: [
-        {
-          degree: "Pós-Graduação em IA Aplicada",
-          institution: "UNIPDS",
-          period: "2024 — em andamento",
-          topics: "LLMs, LangChain, RAG, Prompt Engineering, MCP, MLOps"
-        },
-        {
-          degree: "Pós-Graduação em Engenharia de Software",
-          institution: "FAVENI",
-          period: "2026 — 2027"
-        },
-        {
-          degree: "Bacharelado em Engenharia da Computação",
-          institution: "UniNorte",
-          period: "2018 — 2022"
-        }
-      ],
-      stats: {
-        exp: "5+ Anos de Exp.",
-        stack: "Angular, .NET, AOSP, AWS",
-        location: "Manaus, AM"
+    projects: {
+      title: 'Projetos abertos',
+      zelador: {
+        name: 'Zelador',
+        summary: 'Vigia o CI no GitHub. Quando ele quebra, explica o motivo em português e abre um PR em rascunho com a correção.',
+        steps: [
+          { title: 'O CI falha', text: 'O GitHub avisa por webhook assinado.' },
+          { title: 'O agente investiga', text: 'Lê os logs e o código do commit e procura a causa raiz.' },
+          { title: 'Decide com critério', text: 'Só propõe correção com pelo menos 70% de confiança.' },
+          { title: 'Abre o PR', text: 'Em rascunho, para uma pessoa revisar. Na dúvida, abre uma issue.' }
+        ],
+        details: [
+          'O agente roda sem terminal e sem acesso à web, então um log malicioso não executa comandos.',
+          'A chave do GitHub fica no gateway da Fly, fora do ambiente do agente.',
+          'Feito para o Fly.io Hack-mas 2026.'
+        ],
+        link: 'Zelador no GitHub',
+        url: ZELADOR_URL
+      },
+      gauntlet: {
+        name: 'Gauntlet',
+        summary: 'Avalia agentes de IA contra casos de teste e diz se estão prontos para produção. No CI, bloqueia o merge quando a qualidade cai.',
+        details: [
+          'Testa qualquer agente, por comando ou por HTTP.',
+          'Quatro avaliadores determinísticos e um LLM como juiz, opcional.',
+          'Python puro, sem dependências.'
+        ],
+        link: 'Gauntlet no GitHub',
+        url: GAUNTLET_URL
       }
     },
-    skills: {
-      title: "Habilidades Técnicas",
-      items: [
-        { name: "Angular / TypeScript", percent: 92 },
-        { name: ".NET / C# / Backend", percent: 85 },
-        { name: "AWS / Cloud & IoT", percent: 80 },
-        { name: "AOSP / MDM / Android", percent: 87 },
-        { name: "AI / LLMs / RAG", percent: 72 }
-      ]
-    },
-    stacks: {
-      eyebrow: "Especialidades",
-      title: "Arsenal Tecnológico",
-      description: "Uma abordagem agnóstica para resolver problemas complexos.",
-      items: [
-        {
-          title: "Frontend",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-          tags: ["Angular", "TypeScript", "Three.js", "RxJS", "NgRx"],
-          color: "cyan"
-        },
-        {
-          title: "Backend",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-          tags: [".NET", "Node.js", "NestJS", "REST", "GraphQL"],
-          color: "cyan"
-        },
-        {
-          title: "IoT & Cloud",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
-          tags: ["AWS IoT", "AOSP", "AMAPI", "RabbitMQ", "Docker"],
-          color: "cyan"
-        },
-        {
-          title: "AI & LLMs",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>`,
-          tags: ["LangChain", "RAG", "Prompt Engineering", "MCP", "Python"],
-          color: "cyan"
-        }
-      ]
-    },
     cases: {
-      eyebrow: "Projetos",
-      title: "Desafios Técnicos & Soluções",
-      description: "Capacidades comprovadas em plataformas críticas, integração de sistemas e aplicação prática de IA em produção.",
+      title: 'Em sistemas críticos',
       items: [
         {
-          id: 'case1',
-          title: "O Desafio Visual",
-          category: "Web 3D & Interfaces Ricas",
-          description: "Implementação de um motor de visualização 3D no navegador com Three.js. O objetivo era permitir a manipulação de modelos complexos em tempo real, exigindo otimização agressiva de WebGL para garantir 60fps em hardware modesto.",
-          tech: ["Three.js", "WebGL", "Angular", "Performance"]
+          title: 'Frotas de dispositivos Android',
+          company: 'Instituto de Pesquisas Eldorado',
+          description: 'Arquitetura para gerenciar à distância frotas de Android customizado, com telemetria em grande volume.',
+          tech: 'AOSP, Android Management API, AWS IoT, RabbitMQ'
         },
         {
-          id: 'case2',
-          title: "O Desafio Crítico",
-          category: "Gov Tech & Confiabilidade",
-          description: "Desenvolvimento de integrações fiscais críticas com a SEFAZ e gestão de estoques no Instituto Creathus. Tolerância zero para falhas, implementando arquiteturas resilientes em sistemas legados e validações fiscais rigorosas.",
-          tech: ["Integração SEFAZ", "Sistemas Críticos", ".NET", "SQL"]
-        },
-        {
-          id: 'case3',
-          title: "O Desafio de Escala (MDM)",
-          category: "IoT & Mobile Engineering",
-          description: "No Instituto Eldorado, orquestrei a arquitetura para frotas de dispositivos Android customizados (AOSP). Utilizando AWS IoT, AMAPI e RabbitMQ, criamos um pipeline para gerenciamento remoto e telemetria massiva.",
-          tech: ["AOSP", "Google AMAPI", "AWS IoT", "RabbitMQ"]
+          title: 'Integração fiscal com a SEFAZ',
+          company: 'Instituto Creathus',
+          description: 'Integrações fiscais e gestão de estoque sobre sistemas legados, onde uma falha para a operação.',
+          tech: '.NET, SQL'
         }
+      ]
+    },
+    about: {
+      title: 'Sobre mim',
+      text: [
+        'Sou desenvolvedor em tempo integral desde 2021. Comecei como trainee na MB Consultoria, passei três anos no Instituto Creathus e estou no Instituto de Pesquisas Eldorado desde 2024. Virei sênior em abril de 2026.',
+        'Hoje levo para agentes e sistemas com LLM o que aprendi em IoT, microsserviços e integrações críticas. Faço pós-graduação em IA Aplicada na UNIPDS.'
+      ],
+      photoAlt: 'Jonathan Malagueta de perfil, sentado em um sofá, diante de uma parede amarela com quadros'
+    },
+    awards: {
+      title: 'Reconhecimentos no Eldorado',
+      items: [
+        { value: 'PEEC 2026', title: 'Um dos 3 premiados do departamento' },
+        { value: '3 ELDFlash', title: 'O mais recente, com meu time, por acelerar a adoção de IA no desenvolvimento de software' }
+      ]
+    },
+    experience: {
+      title: 'Experiência',
+      items: [
+        {
+          role: 'Engenheiro de software sênior',
+          company: 'Instituto de Pesquisas Eldorado',
+          period: '2024 até hoje',
+          items: [
+            'Agentes de IA e sistemas com LLM em produção: RAG, avaliação e automação',
+            'Sistemas distribuídos com AWS IoT, SQS e RabbitMQ para dispositivos Android',
+            'Microsserviços com NestJS e interfaces em Angular',
+            'Pipelines de dados com PostgreSQL, MySQL, Oracle e MongoDB',
+            'Mentoria de desenvolvedores júnior'
+          ]
+        },
+        {
+          role: 'Desenvolvedor full stack',
+          company: 'Instituto Creathus',
+          period: '2021 a 2024',
+          items: [
+            'Sistemas IoT com RabbitMQ e MQTT para dispositivos embarcados',
+            'Integrações fiscais com a SEFAZ',
+            'NestJS, Spring Boot, .NET, Angular e Vue.js'
+          ]
+        },
+        {
+          role: 'Trainee de tecnologia',
+          company: 'MB Consultoria',
+          period: '2020 a 2021',
+          items: ['Manutenção de plataforma de e-commerce e suporte a usuários']
+        }
+      ]
+    },
+    education: {
+      title: 'Formação',
+      items: [
+        { degree: 'Pós-graduação em IA Aplicada', institution: 'UNIPDS', period: 'em andamento', topics: 'LLMs, RAG, LangChain, MCP e MLOps' },
+        { degree: 'Pós-graduação em Engenharia de Software', institution: 'FAVENI', period: '2026 a 2027' },
+        { degree: 'Bacharelado em Engenharia da Computação', institution: 'UniNorte', period: '2018 a 2022' }
+      ]
+    },
+    stack: {
+      title: 'Com o que trabalho',
+      items: [
+        { title: 'IA', tags: 'Agentes, RAG, avaliação de modelos, LangChain, MCP, Python' },
+        { title: 'Back-end', tags: 'TypeScript, Node.js, NestJS, .NET, microsserviços, RabbitMQ' },
+        { title: 'Front-end', tags: 'Angular, RxJS, NgRx' },
+        { title: 'Nuvem e IoT', tags: 'AWS IoT, Docker, Kubernetes, AOSP' }
       ]
     },
     contact: {
-      badge: "Disponível para Projetos",
-      title: "Vamos Construir Algo Juntos?",
-      subtitle: "Seja um projeto greenfield, uma integração crítica ou uma solução de IA, estou pronto para transformar sua ideia em realidade.",
-      cta: "Entrar em Contato"
+      title: 'Trabalha com agentes, RAG ou avaliação de modelos?',
+      text: 'Vamos conversar. Respondo pelo WhatsApp ou pelo LinkedIn.',
+      cta: 'Chamar no WhatsApp'
     },
-    footer: "© 2026 Jonathan Malagueta. Deployed on Vercel."
+    footer: '© 2026 Jonathan Malagueta. Manaus, Brasil.'
   },
   en: {
     meta: {
-      title: "Jonathan Malagueta | Senior Fullstack & AI/ML Engineer",
-      description: "Senior Fullstack & AI/ML Engineer experienced in distributed systems, hybrid IoT, WMS, R&D, DevOps and Machine Learning applied to critical products and platforms."
+      title: 'Jonathan Malagueta | AI agents, in production',
+      description:
+        'Senior full-stack and AI engineer. I build AI agents, RAG and automation for production, and evaluate whether they work. Creator of Zelador and Gauntlet.'
     },
     nav: {
-      about: "About",
-      services: "Services",
-      portfolio: "Portfolio",
-      contact: "Contact",
-      hire: "Hire Me!",
-      skip: "Skip to content",
-      menu: "Navigation menu",
-      switchLang: "Switch language to Portuguese",
-      newTab: "(opens in a new tab)"
+      projects: 'Projects',
+      work: 'Work',
+      about: 'About',
+      contact: 'Contact',
+      skip: 'Skip to content',
+      menu: 'Navigation menu',
+      switchLang: 'Switch language to Portuguese',
+      newTab: '(opens in a new tab)'
     },
     hero: {
-      badge: "Available for Projects",
-      greeting: "Hello, I am",
-      headline: "End-to-End Software Engineering",
-      subtitle: "Fullstack Engineer transitioning to AI. Specialist in Distributed Systems, IoT, and Machine Learning. Transforming critical requirements into solid code.",
-      cta: "View Case Studies",
-      ctaHire: "Hire Me",
-      ctaWork: "My Work"
+      intro: 'Jonathan Malagueta, senior full-stack and AI engineer',
+      title: 'AI agents in production, with proof that they work',
+      text: 'I work with agents, RAG, MCP and evals, focused on DevOps and security. I bring five years of building full-stack systems.',
+      photoAlt: 'Portrait of Jonathan Malagueta, with round glasses and a black T-shirt',
+      ctaWork: 'See projects',
+      ctaContact: "Let's talk"
     },
-    stats: [
-      { value: "15+", label: "Projects Delivered" },
-      { value: "5+", label: "Years Experience" },
-      { value: "3", label: "Companies" },
-      { value: "2", label: "Post-Graduations" }
-    ],
-    showcase: {
-      eyebrow: "Three.js · WebGL Demo",
-      title: "3D Visualization Engine",
-      description: "Real-time WebGL rendering, optimized for 60fps. A demonstration of Three.js capabilities with procedural geometry, dynamic lighting, and animations running outside Angular Zone."
+    grid: {
+      group: 'Gauntlet test cases',
+      pass: 'passed',
+      fail: 'failed',
+      input: 'Input',
+      expected: 'Expected',
+      actual: 'Answer',
+      caption: 'Real output of the Gauntlet demo: 9 of 10 cases. One fails on purpose. Tap to see each one.'
     },
-    bio: {
-      eyebrow: "Profile",
-      title: "About me",
-      summary: "Senior Fullstack Developer with 5+ years of experience in distributed systems architecture, microservices, and cloud integration. Currently transitioning to AI Engineering, with specialized training in Machine Learning, LLMs, and Generative AI.",
-      experienceTitle: "Work Experience",
-      educationTitle: "Education",
-      experience: [
-        {
-          role: "Senior Fullstack Developer",
-          company: "Instituto de Pesquisas Eldorado",
-          period: "2024 — present",
-          items: [
-            "Distributed systems with AWS IoT, SQS and RabbitMQ for Android devices via AOSP and AMAPI",
-            "Microservices with NestJS and Angular focused on scalability",
-            "Data pipelines integrating PostgreSQL, MySQL, Oracle and MongoDB",
-            "Junior developer mentoring in an agile environment"
-          ]
-        },
-        {
-          role: "Fullstack Developer Mid Level",
-          company: "Instituto Creathus",
-          period: "2021 — 2024",
-          items: [
-            "IoT systems with RabbitMQ and MQTT for embedded device integration",
-            "Diverse stack: NestJS, Spring Boot, .NET, Angular, Vue.js",
-            "Database modeling with PostgreSQL, MongoDB and Oracle for high-demand systems",
-            "Critical fiscal integrations with SEFAZ — zero failure tolerance"
-          ]
-        },
-        {
-          role: "Technology Trainee",
-          company: "MB Consultoria",
-          period: "2020 — 2021",
-          items: [
-            "E-commerce platform maintenance",
-            "Technical user support and feature onboarding"
-          ]
-        }
-      ],
-      education: [
-        {
-          degree: "Post-Grad in Applied AI",
-          institution: "UNIPDS",
-          period: "2024 — in progress",
-          topics: "LLMs, LangChain, RAG, Prompt Engineering, MCP, MLOps"
-        },
-        {
-          degree: "Post-Grad in Software Engineering",
-          institution: "FAVENI",
-          period: "2026 — 2027"
-        },
-        {
-          degree: "Bachelor's in Computer Engineering",
-          institution: "UniNorte",
-          period: "2018 — 2022"
-        }
-      ],
-      stats: {
-        exp: "5+ Years Exp.",
-        stack: "Angular, .NET, AOSP, AWS",
-        location: "Manaus, Brazil"
+    projects: {
+      title: 'Open projects',
+      zelador: {
+        name: 'Zelador',
+        summary: 'Watches CI on GitHub. When it breaks, it explains why, in Portuguese, and opens a draft PR with the fix.',
+        steps: [
+          { title: 'CI fails', text: 'GitHub sends a signed webhook.' },
+          { title: 'The agent investigates', text: 'It reads the logs and the commit and looks for the root cause.' },
+          { title: 'It decides carefully', text: 'It only proposes a fix at 70% confidence or more.' },
+          { title: 'It opens the PR', text: 'As a draft, for a person to review. When in doubt, it opens an issue.' }
+        ],
+        details: [
+          'The agent runs with no shell and no web access, so a malicious log cannot execute commands.',
+          "The GitHub key stays in Fly's gateway, outside the agent's environment.",
+          'Built for Fly.io Hack-mas 2026.'
+        ],
+        link: 'Zelador on GitHub',
+        url: ZELADOR_URL
+      },
+      gauntlet: {
+        name: 'Gauntlet',
+        summary: 'Runs AI agents against test cases and tells you if they are ready for production. In CI, it blocks the merge when quality drops.',
+        details: [
+          'Tests any agent, by command or over HTTP.',
+          'Four deterministic scorers, plus an optional LLM judge.',
+          'Pure Python, no dependencies.'
+        ],
+        link: 'Gauntlet on GitHub',
+        url: GAUNTLET_URL
       }
     },
-    skills: {
-      title: "Technical Skills",
-      items: [
-        { name: "Angular / TypeScript", percent: 92 },
-        { name: ".NET / C# / Backend", percent: 85 },
-        { name: "AWS / Cloud & IoT", percent: 80 },
-        { name: "AOSP / MDM / Android", percent: 87 },
-        { name: "AI / LLMs / RAG", percent: 72 }
-      ]
-    },
-    stacks: {
-      eyebrow: "Specialties",
-      title: "Tech Arsenal",
-      description: "An agnostic approach to solving complex problems.",
-      items: [
-        {
-          title: "Frontend",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-          tags: ["Angular", "TypeScript", "Three.js", "RxJS", "NgRx"],
-          color: "cyan"
-        },
-        {
-          title: "Backend",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-          tags: [".NET", "Node.js", "NestJS", "REST", "GraphQL"],
-          color: "cyan"
-        },
-        {
-          title: "IoT & Cloud",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
-          tags: ["AWS IoT", "AOSP", "AMAPI", "RabbitMQ", "Docker"],
-          color: "cyan"
-        },
-        {
-          title: "AI & LLMs",
-          icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>`,
-          tags: ["LangChain", "RAG", "Prompt Engineering", "MCP", "Python"],
-          color: "cyan"
-        }
-      ]
-    },
     cases: {
-      eyebrow: "Projects",
-      title: "Technical Challenges & Solutions",
-      description: "Proven capabilities across critical platforms, systems integration and practical AI applied in production.",
+      title: 'In critical systems',
       items: [
         {
-          id: 'case1',
-          title: "The Visual Challenge",
-          category: "Web 3D & Rich Interfaces",
-          description: "Implemented a 3D visualization engine directly in the browser using Three.js. The goal was to allow real-time manipulation of complex models, requiring aggressive WebGL optimization to ensure 60fps on modest hardware.",
-          tech: ["Three.js", "WebGL", "Angular", "Performance"]
+          title: 'Android device fleets',
+          company: 'Instituto de Pesquisas Eldorado',
+          description: 'Architecture to manage fleets of custom Android devices remotely, with high-volume telemetry.',
+          tech: 'AOSP, Android Management API, AWS IoT, RabbitMQ'
         },
         {
-          id: 'case2',
-          title: "The Critical Challenge",
-          category: "Gov Tech & Reliability",
-          description: "Developed high-criticality fiscal integrations with SEFAZ and inventory management at Instituto Creathus. Zero tolerance for failure, implementing resilient architectures on legacy systems and rigorous fiscal validations.",
-          tech: ["Gov Integration", "Critical Systems", ".NET", "SQL"]
-        },
-        {
-          id: 'case3',
-          title: "The Scale Challenge (MDM)",
-          category: "IoT & Mobile Engineering",
-          description: "At Instituto Eldorado, I orchestrated the architecture for custom Android device fleets (AOSP). Using AWS IoT, AMAPI and RabbitMQ, we created a pipeline for remote management and massive telemetry.",
-          tech: ["AOSP", "Google AMAPI", "AWS IoT", "RabbitMQ"]
+          title: 'Tax integration with SEFAZ',
+          company: 'Instituto Creathus',
+          description: 'Integrations with the Brazilian tax authority and inventory control on legacy systems, where a failure stops the operation.',
+          tech: '.NET, SQL'
         }
+      ]
+    },
+    about: {
+      title: 'About me',
+      text: [
+        "I have been a full-time developer since 2021. I started as a trainee at MB Consultoria, spent three years at Instituto Creathus, and have been at Instituto de Pesquisas Eldorado since 2024. I became a senior in April 2026.",
+        'Today I bring what I learned in IoT, microservices and critical integrations to agents and LLM systems. I am doing a postgraduate degree in Applied AI at UNIPDS.'
+      ],
+      photoAlt: 'Jonathan Malagueta in profile, sitting on a sofa in front of a yellow wall with paintings'
+    },
+    awards: {
+      title: 'Recognition at Eldorado',
+      items: [
+        { value: 'PEEC 2026', title: 'One of 3 winners in the department' },
+        { value: '3 ELDFlash', title: 'The latest, with my team, for accelerating the adoption of AI in software development' }
+      ]
+    },
+    experience: {
+      title: 'Experience',
+      items: [
+        {
+          role: 'Senior software engineer',
+          company: 'Instituto de Pesquisas Eldorado',
+          period: '2024 to present',
+          items: [
+            'AI agents and LLM systems in production: RAG, evaluation and automation',
+            'Distributed systems with AWS IoT, SQS and RabbitMQ for Android devices',
+            'Microservices with NestJS and interfaces in Angular',
+            'Data pipelines with PostgreSQL, MySQL, Oracle and MongoDB',
+            'Mentoring junior developers'
+          ]
+        },
+        {
+          role: 'Full-stack developer',
+          company: 'Instituto Creathus',
+          period: '2021 to 2024',
+          items: [
+            'IoT systems with RabbitMQ and MQTT for embedded devices',
+            'Tax integrations with SEFAZ',
+            'NestJS, Spring Boot, .NET, Angular and Vue.js'
+          ]
+        },
+        {
+          role: 'Technology trainee',
+          company: 'MB Consultoria',
+          period: '2020 to 2021',
+          items: ['E-commerce platform maintenance and user support']
+        }
+      ]
+    },
+    education: {
+      title: 'Education',
+      items: [
+        { degree: 'Postgraduate degree in Applied AI', institution: 'UNIPDS', period: 'in progress', topics: 'LLMs, RAG, LangChain, MCP and MLOps' },
+        { degree: 'Postgraduate degree in Software Engineering', institution: 'FAVENI', period: '2026 to 2027' },
+        { degree: "Bachelor's in Computer Engineering", institution: 'UniNorte', period: '2018 to 2022' }
+      ]
+    },
+    stack: {
+      title: 'What I work with',
+      items: [
+        { title: 'AI', tags: 'Agents, RAG, model evaluation, LangChain, MCP, Python' },
+        { title: 'Back end', tags: 'TypeScript, Node.js, NestJS, .NET, microservices, RabbitMQ' },
+        { title: 'Front end', tags: 'Angular, RxJS, NgRx' },
+        { title: 'Cloud and IoT', tags: 'AWS IoT, Docker, Kubernetes, AOSP' }
       ]
     },
     contact: {
-      badge: "Available for Projects",
-      title: "Let's Build Something Together?",
-      subtitle: "Whether it's a greenfield project, a critical integration, or an AI solution — I'm ready to turn your idea into reality.",
-      cta: "Get in Touch"
+      title: 'Working with agents, RAG or model evaluation?',
+      text: "Let's talk. I reply on WhatsApp or LinkedIn.",
+      cta: 'Message me on WhatsApp'
     },
-    footer: "© 2026 Jonathan Malagueta. Deployed on Vercel."
+    footer: '© 2026 Jonathan Malagueta. Manaus, Brazil.'
   }
 };
